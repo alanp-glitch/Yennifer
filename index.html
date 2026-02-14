@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para el amor de mi vida</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#d6c8b8;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+
+/* ===== PANTALLA INICIAL ===== */
+.inicio{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:#d6c8b8;
+    z-index:10;
+}
+
+.corazon{
+    font-size:80px;
+    cursor:pointer;
+    animation:latido 1s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+.sanvalentin{
+    color:#b30000;
+    font-size:28px;
+    margin-top:10px;
+    border-bottom:2px solid #b30000;
+}
+
+/* ===== CORAZONES FLOTANDO ===== */
+.heart{
+    position:fixed;
+    font-size:20px;
+    color:#ff4d6d;
+    animation:flotar 10s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes flotar{
+    0%{ transform:translateY(100vh) scale(0.5); opacity:0;}
+    50%{opacity:1;}
+    100%{ transform:translateY(-10vh) scale(1.2); opacity:0;}
+}
+
+/* ===== CARTA ===== */
+.carta{
+    display:none;
+    background:white;
+    max-width:750px;
+    margin:80px auto;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation:aparecer 2s ease;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{ color:#c40000; font-size:42px; }
+p{ font-size:22px; }
+.bold{ font-weight:bold; font-size:26px; }
+.yenni{ font-size:30px; color:#d40000; font-weight:bold; }
+
+/* ===== BOTON ===== */
+button{
+    display:none;
+    background:#d40000;
+    color:white;
+    border:none;
+    padding:16px 35px;
+    font-size:20px;
+    border-radius:40px;
+    cursor:pointer;
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* ===== FLORES ===== */
+.flower{
+    position:fixed;
+    top:-50px;
+    font-size:30px;
+    animation:caer linear forwards;
+}
+
+@keyframes caer{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    h1{font-size:28px;}
+    p{font-size:18px;}
+    .bold{font-size:20px;}
+    .yenni{font-size:24px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA INICIAL -->
+<div class="inicio" id="inicio">
+    <div class="corazon" onclick="abrirCarta()">❤️</div>
+    <div class="sanvalentin">Yenni</div>
+</div>
+
+<!-- CORAZONES FLOTANDO -->
+<script>
+for(let i=0;i<40;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*10+5)+"s";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+}
+</script>
+
+<!-- CARTA -->
+<div class="carta" id="carta">
+    <h1>Para el amor de mi vida 💖</h1>
+
+    <p>Si me dicen para escoger un lugar seguro sin duda elegiría estar a tu lado.</p>
+
+    <p class="bold">I LOVE YOU 💕</p>
+
+    <p id="contador"></p>
+
+    <p class="yenni">Yenni 💗</p>
+</div>
+
+<button id="boton" onclick="crearFlores()">🌸</button>
+
+<script>
+// ABRIR CARTA
+function abrirCarta(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("carta").style.display="block";
+    document.getElementById("boton").style.display="block";
+    document.body.style.overflow="auto";
+}
+
+// CONTADOR
+const fechaInicio = new Date("2025-11-01T20:00:00");
+
+function actualizarContador(){
+    const ahora=new Date();
+    const diferencia=ahora-fechaInicio;
+
+    const dias=Math.floor(diferencia/(1000*60*60*24));
+    const horas=Math.floor((diferencia/(1000*60*60))%24);
+    const minutos=Math.floor((diferencia/(1000*60))%60);
+    const segundos=Math.floor((diferencia/1000)%60);
+
+    document.getElementById("contador").innerHTML=
+    `Mi amor por ti comenzó hace ${dias} días ${horas} horas ${minutos} minutos ${segundos} segundos 💞`;
+}
+setInterval(actualizarContador,1000);
+actualizarContador();
+
+// FLORES
+function crearFlores(){
+    for(let i=0;i<100;i++){
+        let flower=document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerHTML="🌸";
+        flower.style.left=Math.random()*100+"vw";
+        flower.style.animationDuration=(Math.random()*3+2)+"s";
+        flower.style.fontSize=(Math.random()*25+20)+"px";
+        document.body.appendChild(flower);
+        setTimeout(()=>{flower.remove();},5000);
+    }
+}
+</script>
+
+</body>
+</html>
